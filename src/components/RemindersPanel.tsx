@@ -11,10 +11,10 @@ const REMINDER_ICON = {
 };
 
 const REMINDER_BG = {
-  upcoming: 'border-blue-500/20 bg-blue-500/5',
-  starting: 'border-violet-500/20 bg-violet-500/5',
-  expiring: 'border-amber-500/30 bg-amber-500/10',
-  procrastination: 'border-orange-500/40 bg-orange-500/10',
+  upcoming: 'border-blue-500/30 bg-blue-500/10',
+  starting: 'border-violet-500/30 bg-violet-500/10',
+  expiring: 'border-amber-500/40 bg-amber-500/15',
+  procrastination: 'border-orange-500/50 bg-orange-500/15',
 };
 
 interface ReminderItemProps {
@@ -50,14 +50,14 @@ function ReminderItem({ reminder }: ReminderItemProps) {
           <>
             <button
               onClick={() => dismissReminder(reminder.id, true)}
-              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 text-xs font-semibold transition-all"
+              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/40 text-xs font-semibold transition-all"
             >
               <CheckCheck size={12} />
               On it! (+{2} pts)
             </button>
             <button
               onClick={() => dismissReminder(reminder.id, false)}
-              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 text-xs font-semibold transition-all"
+              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 hover:bg-red-500/25 text-xs font-semibold transition-all"
             >
               <X size={12} />
               Snooze (−{reminder.pointsAtStake} pts)
@@ -66,7 +66,7 @@ function ReminderItem({ reminder }: ReminderItemProps) {
         ) : (
           <button
             onClick={() => dismissReminder(reminder.id, false)}
-            className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:border-white/20 text-xs font-semibold transition-all"
+            className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-400 hover:text-white hover:border-white/30 text-xs font-semibold transition-all"
           >
             <X size={12} />
             Dismiss
@@ -91,7 +91,7 @@ export default function RemindersPanel() {
   if (sorted.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-10 text-center">
-        <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center mb-3">
+        <div className="w-12 h-12 rounded-full bg-emerald-500/15 flex items-center justify-center mb-3">
           <Bell size={20} className="text-emerald-500" />
         </div>
         <p className="text-slate-400 text-sm">All clear!</p>

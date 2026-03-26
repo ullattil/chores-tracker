@@ -64,12 +64,12 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-bg-card border border-white/10 rounded-2xl w-full max-w-md shadow-2xl animate-bounce-in max-h-[90vh] overflow-y-auto">
+      <div className="bg-bg-card border border-white/15 rounded-2xl w-full max-w-md shadow-2xl animate-bounce-in max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 sticky top-0 bg-bg-card z-10">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 sticky top-0 bg-bg-card z-10">
           <h2 className="text-white font-semibold text-lg">New Time Block</h2>
           <div className="flex items-center gap-3">
             <span
@@ -100,7 +100,7 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
               value={title}
               onChange={(e) => { setTitle(e.target.value); setError(''); }}
               placeholder="e.g. Morning workout"
-              className="w-full bg-bg-elevated border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/30 transition-all"
+              className="w-full bg-bg-elevated border border-white/15 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/70 focus:ring-1 focus:ring-violet-500/40 transition-all"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Details..."
               rows={2}
-              className="w-full bg-bg-elevated border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/30 transition-all resize-none"
+              className="w-full bg-bg-elevated border border-white/15 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/70 focus:ring-1 focus:ring-violet-500/40 transition-all resize-none"
             />
           </div>
 
@@ -135,7 +135,7 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
                     className={`flex flex-col items-center py-2 px-1 rounded-xl border transition-all text-xs font-medium ${
                       category === key
                         ? `${cfg.bg} ${cfg.border} text-white`
-                        : 'bg-bg-elevated border-white/5 text-slate-400 hover:border-white/20'
+                        : 'bg-bg-elevated border-white/10 text-slate-400 hover:border-white/25'
                     }`}
                   >
                     <span
@@ -169,8 +169,8 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
                   onClick={() => { setDurationMinutes(minutes); setCustomDuration(false); setCustomDurationStr(String(minutes)); }}
                   className={`flex-1 py-2 rounded-xl border text-sm font-semibold transition-all ${
                     !customDuration && durationMinutes === minutes
-                      ? 'bg-violet-500/30 border-violet-500/60 text-violet-300'
-                      : 'bg-bg-elevated border-white/10 text-slate-400 hover:border-white/20'
+                      ? 'bg-violet-500/40 border-violet-500/70 text-violet-300'
+                      : 'bg-bg-elevated border-white/15 text-slate-400 hover:border-white/25'
                   }`}
                 >
                   {lbl}
@@ -181,8 +181,8 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
                 onClick={() => { setCustomDuration(true); setCustomDurationStr(String(durationMinutes)); }}
                 className={`flex-1 py-2 rounded-xl border text-sm font-semibold transition-all ${
                   customDuration
-                    ? 'bg-violet-500/30 border-violet-500/60 text-violet-300'
-                    : 'bg-bg-elevated border-white/10 text-slate-400 hover:border-white/20'
+                    ? 'bg-violet-500/40 border-violet-500/70 text-violet-300'
+                    : 'bg-bg-elevated border-white/15 text-slate-400 hover:border-white/25'
                 }`}
               >
                 Custom
@@ -210,7 +210,7 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
                       setDurationMinutes(60);
                     }
                   }}
-                  className="flex-1 bg-bg-elevated border border-violet-500/40 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/30 transition-all"
+                  className="flex-1 bg-bg-elevated border border-violet-500/50 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/40 transition-all"
                   autoFocus
                 />
                 <span className="text-slate-400 text-sm">minutes</span>
@@ -242,8 +242,8 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
                   onClick={() => setBasePoints(p)}
                   className={`flex-1 py-2 rounded-xl border text-sm font-semibold transition-all ${
                     basePoints === p
-                      ? 'bg-violet-500/30 border-violet-500/60 text-violet-300'
-                      : 'bg-bg-elevated border-white/10 text-slate-400 hover:border-white/20'
+                      ? 'bg-violet-500/40 border-violet-500/70 text-violet-300'
+                      : 'bg-bg-elevated border-white/15 text-slate-400 hover:border-white/25'
                   }`}
                 >
                   +{p}
@@ -253,7 +253,7 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
           </div>
 
           {error && (
-            <p className="text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+            <p className="text-red-400 text-sm bg-red-500/15 border border-red-500/30 rounded-lg px-3 py-2">
               {error}
             </p>
           )}
@@ -263,13 +263,13 @@ export default function AddTaskModal({ onClose, defaultStart }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all font-medium"
+              className="flex-1 py-2.5 rounded-xl border border-white/15 text-slate-400 hover:text-white hover:border-white/25 transition-all font-medium"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold transition-all shadow-lg shadow-violet-500/20"
+              className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold transition-all shadow-lg shadow-violet-500/30"
             >
               Create Block
             </button>

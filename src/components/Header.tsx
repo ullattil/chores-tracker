@@ -10,7 +10,7 @@ export default function Header() {
   const activeReminders = state.reminders.filter((r) => !r.dismissed).length;
 
   return (
-    <header className="sticky top-0 z-40 bg-bg-secondary/90 backdrop-blur border-b border-white/5">
+    <header className="sticky top-0 z-40 bg-bg-secondary/95 backdrop-blur border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
         <div className="flex items-center gap-2 shrink-0">
@@ -31,7 +31,7 @@ export default function Header() {
             </span>
             <span className="ml-auto text-xs text-slate-500">{levelInfo.pointsToNext} to next</span>
           </div>
-          <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div className="h-1.5 bg-white/15 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full transition-all duration-700"
               style={{ width: `${levelInfo.progress}%` }}
@@ -42,7 +42,7 @@ export default function Header() {
         {/* Right stats */}
         <div className="flex items-center gap-3">
           {currentStreak > 0 && (
-            <div className="flex items-center gap-1 bg-orange-500/20 border border-orange-500/30 rounded-lg px-2.5 py-1">
+            <div className="flex items-center gap-1 bg-orange-500/30 border border-orange-500/40 rounded-lg px-2.5 py-1">
               <Flame size={14} className="text-orange-400" />
               <span className="text-orange-300 text-sm font-semibold">{currentStreak}</span>
             </div>
@@ -51,13 +51,13 @@ export default function Header() {
           {activeReminders > 0 && (
             <div className="relative flex items-center">
               <div className="w-2 h-2 bg-red-500 rounded-full absolute -top-0.5 -right-0.5 animate-pulse" />
-              <div className="bg-red-500/20 border border-red-500/30 rounded-lg px-2.5 py-1 text-red-300 text-xs font-medium">
+              <div className="bg-red-500/30 border border-red-500/40 rounded-lg px-2.5 py-1 text-red-300 text-xs font-medium">
                 {activeReminders} alert{activeReminders > 1 ? 's' : ''}
               </div>
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 bg-violet-500/20 border border-violet-500/30 rounded-lg px-3 py-1.5">
+          <div className="flex items-center gap-1.5 bg-violet-500/30 border border-violet-500/40 rounded-lg px-3 py-1.5">
             <Trophy size={14} className="text-violet-400" />
             <span className="text-white font-bold text-sm">{totalPoints.toLocaleString()}</span>
             <span className="text-violet-400 text-xs">pts</span>

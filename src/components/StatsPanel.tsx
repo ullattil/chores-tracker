@@ -13,7 +13,7 @@ export default function StatsPanel() {
   return (
     <div className="space-y-6">
       {/* Level card */}
-      <div className="bg-bg-elevated rounded-2xl border border-white/5 p-5">
+      <div className="bg-bg-elevated rounded-2xl border border-white/10 p-5">
         <div className="flex items-center justify-between mb-4">
           <div>
             <p className="text-slate-400 text-xs uppercase tracking-wide mb-1">Current Level</p>
@@ -32,7 +32,7 @@ export default function StatsPanel() {
           <span>{levelInfo.name}</span>
           <span>{levelInfo.pointsToNext} pts to {LEVEL_NAMES[levelInfo.level] ?? 'Max'}</span>
         </div>
-        <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+        <div className="h-2 bg-white/15 rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full transition-all duration-700"
             style={{ width: `${levelInfo.progress}%` }}
@@ -69,7 +69,7 @@ export default function StatsPanel() {
       </div>
 
       {/* Levels progress */}
-      <div className="bg-bg-elevated rounded-2xl border border-white/5 p-4">
+      <div className="bg-bg-elevated rounded-2xl border border-white/10 p-4">
         <p className="text-slate-400 text-xs uppercase tracking-wide mb-3">Level Road</p>
         <div className="space-y-1.5">
           {LEVEL_THRESHOLDS.slice(0, 8).map((threshold, i) => {
@@ -80,7 +80,7 @@ export default function StatsPanel() {
                 key={i}
                 className={`flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg transition-all ${
                   isCurrent
-                    ? 'bg-violet-500/20 border border-violet-500/30'
+                    ? 'bg-violet-500/30 border border-violet-500/40'
                     : isPast
                     ? 'opacity-40'
                     : 'opacity-25'
@@ -88,7 +88,7 @@ export default function StatsPanel() {
               >
                 <div
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                    isPast ? 'bg-violet-500 text-white' : 'bg-white/10 text-slate-500'
+                    isPast ? 'bg-violet-500 text-white' : 'bg-white/15 text-slate-500'
                   }`}
                 >
                   {i + 1}
@@ -107,7 +107,7 @@ export default function StatsPanel() {
 
       {/* Point history */}
       {recent.length > 0 && (
-        <div className="bg-bg-elevated rounded-2xl border border-white/5 p-4">
+        <div className="bg-bg-elevated rounded-2xl border border-white/10 p-4">
           <p className="text-slate-400 text-xs uppercase tracking-wide mb-3">Recent Points</p>
           <div className="space-y-1">
             {recent.map((event) => (
@@ -140,7 +140,7 @@ export default function StatsPanel() {
           onClick={() => {
             if (confirm('Reset all data? This cannot be undone.')) resetState();
           }}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-red-500/20 text-red-400/60 hover:text-red-400 hover:border-red-500/40 hover:bg-red-500/5 transition-all text-sm"
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-red-500/30 text-red-400/60 hover:text-red-400 hover:border-red-500/50 hover:bg-red-500/10 transition-all text-sm"
         >
           <RotateCcw size={14} />
           Reset All Data
@@ -162,7 +162,7 @@ function StatBox({
   color: string;
 }) {
   return (
-    <div className={`bg-bg-elevated rounded-xl border border-${color}-500/10 p-4`}>
+    <div className={`bg-bg-elevated rounded-xl border border-${color}-500/20 p-4`}>
       <div className="flex items-center gap-2 mb-2">
         {icon}
         <span className="text-slate-400 text-xs">{label}</span>

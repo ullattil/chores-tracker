@@ -71,14 +71,14 @@ export interface AppState {
 }
 
 export const CATEGORY_CONFIG: Record<TaskCategory, { label: string; color: string; bg: string; border: string }> = {
-  health:   { label: 'Health',    color: '#10b981', bg: 'bg-emerald-500/20', border: 'border-emerald-500/40' },
-  work:     { label: 'Work',      color: '#3b82f6', bg: 'bg-blue-500/20',    border: 'border-blue-500/40'    },
-  home:     { label: 'Home',      color: '#f59e0b', bg: 'bg-amber-500/20',   border: 'border-amber-500/40'   },
-  personal: { label: 'Personal',  color: '#8b5cf6', bg: 'bg-violet-500/20',  border: 'border-violet-500/40'  },
-  fitness:  { label: 'Fitness',   color: '#ef4444', bg: 'bg-red-500/20',     border: 'border-red-500/40'     },
-  social:   { label: 'Social',    color: '#ec4899', bg: 'bg-pink-500/20',    border: 'border-pink-500/40'    },
-  learning: { label: 'Learning',  color: '#06b6d4', bg: 'bg-cyan-500/20',    border: 'border-cyan-500/40'    },
-  other:    { label: 'Other',     color: '#6b7280', bg: 'bg-gray-500/20',    border: 'border-gray-500/40'    },
+  health:   { label: 'Health',    color: '#10b981', bg: 'bg-emerald-500/30', border: 'border-emerald-500/50' },
+  work:     { label: 'Work',      color: '#3b82f6', bg: 'bg-blue-500/30',    border: 'border-blue-500/50'    },
+  home:     { label: 'Home',      color: '#f59e0b', bg: 'bg-amber-500/30',   border: 'border-amber-500/50'   },
+  personal: { label: 'Personal',  color: '#8b5cf6', bg: 'bg-violet-500/30',  border: 'border-violet-500/50'  },
+  fitness:  { label: 'Fitness',   color: '#ef4444', bg: 'bg-red-500/30',     border: 'border-red-500/50'     },
+  social:   { label: 'Social',    color: '#ec4899', bg: 'bg-pink-500/30',    border: 'border-pink-500/50'    },
+  learning: { label: 'Learning',  color: '#06b6d4', bg: 'bg-cyan-500/30',    border: 'border-cyan-500/50'    },
+  other:    { label: 'Other',     color: '#6b7280', bg: 'bg-gray-500/30',    border: 'border-gray-500/50'    },
 };
 
 export const LEVEL_THRESHOLDS = [0, 100, 300, 600, 1000, 1500, 2200, 3000, 4000, 5500];

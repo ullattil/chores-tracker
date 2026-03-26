@@ -122,9 +122,9 @@ function TimelineBlock({ item, dayStart, completeTask }: TaskBlockProps) {
         height,
         left:  `calc(${leftPct}% + ${leftPx}px)`,
         width: `calc(${widthPct}% - ${leftPx + rightPx}px)`,
-        backgroundColor: `${catCfg.color}22`,
-        borderColor:     `${catCfg.color}${isActive ? '88' : '44'}`,
-        boxShadow:       isActive ? `0 0 12px ${catCfg.color}33` : undefined,
+        backgroundColor: `${catCfg.color}33`,
+        borderColor:     `${catCfg.color}${isActive ? '99' : '55'}`,
+        boxShadow:       isActive ? `0 0 12px ${catCfg.color}44` : undefined,
         zIndex:          isActive ? 2 : 1,
       }}
       title={`${task.title}  ${format(start, 'h:mm')}–${format(end, 'h:mm a')}`}
@@ -138,7 +138,7 @@ function TimelineBlock({ item, dayStart, completeTask }: TaskBlockProps) {
             {task.title}
           </p>
           {height > 44 && (
-            <p className="text-xs text-white/40 mt-0.5 truncate">
+            <p className="text-xs text-white/50 mt-0.5 truncate">
               {format(start, 'h:mm')}–{format(end, 'h:mm a')}
             </p>
           )}
@@ -219,7 +219,7 @@ export default function Timeline({ date, onAddAtTime }: Props) {
 
             {/* Clickable row */}
             <div
-              className="flex-1 border-t border-white/5 hover:border-violet-500/20 transition-colors cursor-pointer"
+              className="flex-1 border-t border-white/10 hover:border-violet-500/30 transition-colors cursor-pointer"
               style={{ height: HOUR_HEIGHT }}
               onClick={() => {
                 if (onAddAtTime) {
@@ -229,7 +229,7 @@ export default function Timeline({ date, onAddAtTime }: Props) {
                 }
               }}
             >
-              <div className="border-t border-white/[0.03]" style={{ marginTop: HOUR_HEIGHT / 2 }} />
+              <div className="border-t border-white/[0.06]" style={{ marginTop: HOUR_HEIGHT / 2 }} />
             </div>
           </div>
         ))}
@@ -253,7 +253,7 @@ export default function Timeline({ date, onAddAtTime }: Props) {
               style={{ top: nowY }}
             >
               <div className="w-2 h-2 rounded-full bg-red-500 shrink-0 -ml-1" />
-              <div className="flex-1 h-px bg-red-500/60" />
+              <div className="flex-1 h-px bg-red-500/70" />
               <span className="text-red-400 text-xs pr-1 shrink-0 bg-bg-card">
                 {format(new Date(), 'h:mm a')}
               </span>

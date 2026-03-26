@@ -49,7 +49,7 @@ export default function App() {
 
       {/* Procrastination banner */}
       {procrastinationCount > 0 && (
-        <div className="bg-orange-500/10 border-b border-orange-500/20 px-4 py-2">
+        <div className="bg-orange-500/15 border-b border-orange-500/30 px-4 py-2">
           <p className="text-orange-300 text-sm text-center">
             ⚠️ You have {procrastinationCount} task{procrastinationCount > 1 ? 's' : ''} you've been
             putting off — act now before losing more points!
@@ -64,7 +64,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-              className="p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
             >
               <ChevronLeft size={18} />
             </button>
@@ -76,14 +76,14 @@ export default function App() {
             </div>
             <button
               onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-              className="p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
             >
               <ChevronRight size={18} />
             </button>
             {!isToday && (
               <button
                 onClick={() => setSelectedDate(new Date())}
-                className="text-xs text-violet-400 hover:text-violet-300 px-2 py-1 rounded-lg hover:bg-violet-500/10 transition-all"
+                className="text-xs text-violet-400 hover:text-violet-300 px-2 py-1 rounded-lg hover:bg-violet-500/15 transition-all"
               >
                 Today
               </button>
@@ -93,7 +93,7 @@ export default function App() {
           {/* Add button */}
           <button
             onClick={() => { setAddModalDefaultStart(undefined); setShowAddModal(true); }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold text-sm transition-all shadow-lg shadow-violet-500/20"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold text-sm transition-all shadow-lg shadow-violet-500/30"
           >
             <Plus size={16} />
             Add Task
@@ -140,8 +140,8 @@ export default function App() {
           {/* Main content */}
           <div className="flex-1 min-w-0">
             {view === 'timeline' && (
-              <div className="bg-bg-card rounded-2xl border border-white/5 overflow-hidden">
-                <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
+              <div className="bg-bg-card rounded-2xl border border-white/10 overflow-hidden">
+                <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
                   <h2 className="text-white font-medium text-sm">
                     {format(selectedDate, 'EEEE, MMM d')}
                   </h2>
@@ -192,7 +192,7 @@ export default function App() {
           {/* Sidebar — reminders (only in timeline/list views) */}
           {(view === 'timeline' || view === 'list') && activeReminders > 0 && (
             <div className="w-72 shrink-0 hidden lg:block">
-              <div className="bg-bg-card rounded-2xl border border-white/5 p-4">
+              <div className="bg-bg-card rounded-2xl border border-white/10 p-4">
                 <div className="flex items-center gap-2 mb-4">
                   <Bell size={14} className="text-violet-400" />
                   <h3 className="text-white font-medium text-sm">Active Alerts</h3>

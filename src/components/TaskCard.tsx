@@ -12,27 +12,27 @@ const STATUS_CONFIG = {
   pending: {
     label: 'Upcoming',
     icon: <Clock size={12} />,
-    classes: 'bg-slate-500/20 text-slate-400 border-slate-500/30',
+    classes: 'bg-slate-500/30 text-slate-400 border-slate-500/40',
   },
   active: {
     label: 'Active',
     icon: <Hourglass size={12} />,
-    classes: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+    classes: 'bg-blue-500/30 text-blue-400 border-blue-500/40',
   },
   completed: {
     label: 'Done',
     icon: <CheckCircle2 size={12} />,
-    classes: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+    classes: 'bg-emerald-500/30 text-emerald-400 border-emerald-500/40',
   },
   late_completed: {
     label: 'Late',
     icon: <CheckCircle2 size={12} />,
-    classes: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+    classes: 'bg-amber-500/30 text-amber-400 border-amber-500/40',
   },
   expired: {
     label: 'Expired',
     icon: <XCircle size={12} />,
-    classes: 'bg-red-500/20 text-red-400 border-red-500/30',
+    classes: 'bg-red-500/30 text-red-400 border-red-500/40',
   },
 };
 
@@ -61,11 +61,11 @@ export default function TaskCard({ task, compact = false }: Props) {
     <div
       className={`group relative bg-bg-card rounded-2xl border transition-all duration-200 overflow-hidden ${
         isActionable
-          ? 'border-blue-500/30 shadow-lg shadow-blue-500/5'
+          ? 'border-blue-500/40 shadow-lg shadow-blue-500/10'
           : isExpired
-          ? 'border-red-500/20 opacity-70'
+          ? 'border-red-500/30 opacity-70'
           : isDone
-          ? 'border-emerald-500/20'
+          ? 'border-emerald-500/30'
           : 'border-white/5'
       }`}
     >
@@ -80,7 +80,7 @@ export default function TaskCard({ task, compact = false }: Props) {
           {/* Icon */}
           <div
             className="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-            style={{ backgroundColor: `${catCfg.color}22` }}
+            style={{ backgroundColor: `${catCfg.color}33` }}
           >
             <span className="text-sm">
               {task.category === 'health' ? '🏥' :
@@ -147,7 +147,7 @@ export default function TaskCard({ task, compact = false }: Props) {
               {isActionable && (
                 <button
                   onClick={() => completeTask(task.id)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/30 text-xs font-semibold transition-all"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/30 border border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/40 text-xs font-semibold transition-all"
                 >
                   <CheckCircle2 size={12} />
                   Done
@@ -155,7 +155,7 @@ export default function TaskCard({ task, compact = false }: Props) {
               )}
               <button
                 onClick={() => removeTask(task.id)}
-                className="p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-red-500/10 transition-all opacity-0 group-hover:opacity-100"
+                className="p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-red-500/15 transition-all opacity-0 group-hover:opacity-100"
               >
                 <Trash2 size={12} />
               </button>
